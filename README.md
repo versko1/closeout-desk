@@ -17,6 +17,9 @@ python3 closeout.py export fixtures/ready.json --receipt approval.json
 python3 -m unittest discover -s tests -v
 ```
 
+
+Both `inspect` commands exit successfully when they produce a report. To check whether a job can be approved, look at `ready` in the JSON. For `blocked.json`, `ready` is `false` and `findings.discharge_pressure.status` is `missing`. For `ready.json`, `ready` is `true`. To trace a reading back to the input, look under its `evidence` list. For example, the suction pressure in both fixtures comes from line 2 of the `walkthrough` note.
+
 Try the same receipt with `fixtures/conflict.json`: export must fail because the evidence changed after review. Re-inspecting that fixture cites both competing readings.
 
 ## Scope
