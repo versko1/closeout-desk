@@ -11,7 +11,12 @@ Requires Python 3.10+ and no dependencies.
 ```sh
 python3 closeout.py inspect fixtures/blocked.json
 python3 closeout.py inspect fixtures/ready.json
-# Copy the revision printed above into REVISION, then:
+```
+
+Copy the `revision` value from the `fixtures/ready.json` report. Replace `PASTE_REVISION_HERE` with that value before running the next block.
+
+```sh
+REVISION='PASTE_REVISION_HERE'
 python3 closeout.py approve fixtures/ready.json --reviewed-revision "$REVISION" --reviewer "Demo reviewer" > approval.json
 python3 closeout.py export fixtures/ready.json --receipt approval.json
 python3 -m unittest discover -s tests -v
